@@ -1,0 +1,4 @@
+DB_PATH=sharetools.db
+SCHEMA_PATH=sql/schema.sql
+DATA_PATH=sql/data.sql
+QUERIES_PATH=sql/queries.sql
