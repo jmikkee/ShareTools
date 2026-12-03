@@ -109,3 +109,6 @@ CREATE TABLE Class_Enrollment (
                                   FOREIGN KEY (class_id) REFERENCES Workshop_Class(class_id) ON DELETE CASCADE,
                                   FOREIGN KEY (member_id) REFERENCES User_Account(user_id) ON DELETE CASCADE
 );
+
+-- Extra Credit Index (Section 4): Accelerates active loan count lookups (Q3c) and member loan history joins (Q9)
+CREATE INDEX idx_loan_member_return ON Loan(member_id, return_date);

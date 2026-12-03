@@ -1,8 +1,14 @@
-.env
+# Local database & environment files
 *.db
-*.sqlite3
+.env
+
+# Local Windows launcher & virtual environments
+run.bat
+.venv/
+venv/
+
+# Python & IDE caches
 __pycache__/
 *.py[cod]
 .idea/
-*.iml
-.DS_Store
+.vscode/

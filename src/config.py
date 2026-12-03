@@ -1,29 +1,24 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+def _load_dotenv(env_path: Path) -> None:
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
-def load_env_file() -> dict:
-    env_vars = {
-        "DB_PATH": str(BASE_DIR / "sharetools.db"),
-        "SCHEMA_PATH": str(BASE_DIR / "sql" / "schema.sql"),
-        "DATA_PATH": str(BASE_DIR / "sql" / "data.sql"),
-        "QUERIES_PATH": str(BASE_DIR / "sql" / "queries.sql"),
-    }
-    env_file = BASE_DIR / ".env"
-    if env_file.exists():
-        with open(env_file, "r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if not line or line.startswith("#") or "=" not in line:
-                    continue
-                key, val = line.split("=", 1)
-                key = key.strip()
-                val = val.strip()
-                if key in env_vars and val:
-                    path_obj = Path(val)
-                    env_vars[key] = str(path_obj if path_obj.is_absolute() else BASE_DIR / path_obj)
-    return env_vars
+_load_dotenv(BASE_DIR / ".env")
 
-
-CONFIG = load_env_file()
+CONFIG = {
+    "APP_TITLE": os.getenv("APP_TITLE", "ShareTools — Community Tool Library & Makerspace"),
+    "DB_PATH": str(BASE_DIR / os.getenv("DB_PATH", "sharetools.db")),
+    "QUERIES_PATH": str(BASE_DIR / os.getenv("QUERIES_PATH", "sql/queries.sql")),
+    "SCHEMA_PATH": str(BASE_DIR / os.getenv("SCHEMA_PATH", "sql/schema.sql")),
+    "DATA_PATH": str(BASE_DIR / os.getenv("DATA_PATH", "sql/data.sql")),
+}

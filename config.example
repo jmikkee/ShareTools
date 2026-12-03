@@ -1,4 +1,5 @@
+APP_TITLE=ShareTools — Community Tool Library & Makerspace
 DB_PATH=sharetools.db
+QUERIES_PATH=sql/queries.sql
 SCHEMA_PATH=sql/schema.sql
 DATA_PATH=sql/data.sql
-QUERIES_PATH=sql/queries.sql
